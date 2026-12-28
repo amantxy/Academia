@@ -38,5 +38,5 @@ $('eventForm').onsubmit=e=>{e.preventDefault();db.events.push({id:uid(),name:$('
 $('logForm').onsubmit=e=>{e.preventDefault();db.logs.unshift({id:uid(),subject:$('logSubject').value,text:$('logText').value.trim(),date:new Date().toISOString()});e.target.reset();save()};window.deleteLog=id=>{db.logs=db.logs.filter(x=>x.id!==id);save()};
 $('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({version:1,data:db},null,2)],{type:'application/json'}));a.href=u;a.download='academia-copia-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(u)};
 $('import').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.data.tasks)||!Array.isArray(x.data.events)||!Array.isArray(x.data.logs))throw 0;if(confirm('La copia sustituirá los datos actuales. ¿Continuar?')){db=x.data;save();alert('Copia restaurada')}}catch(err){alert('El archivo no parece una copia válida de ACADEMIA')}e.target.value=''};
-drawCalendar();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+drawCalendar();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=3',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script></body></html>
