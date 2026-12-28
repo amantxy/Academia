@@ -44,6 +44,17 @@ body{min-height:100dvh;width:100%;overflow-x:hidden}
   .slot-card{padding:8px}
 }
 @media(min-width:600px){.app{padding-left:24px;padding-right:24px}.summary{grid-template-columns:repeat(4,1fr)}.metric:nth-child(3){background:var(--blue)}.metric:nth-child(4){background:var(--lilac)}}
+
+/* Móviles táctiles: ocupar todo el ancho real, incluso si el navegador usa vista de escritorio */
+@media (pointer:coarse){
+  html,body{width:100%!important;min-width:0!important;margin:0!important}
+  .app{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding-left:12px!important;padding-right:12px!important}
+  .summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .metric:nth-child(3){background:var(--blue)}
+  .metric:nth-child(4){background:var(--lilac)}
+  .agenda,.panel,.page{width:100%!important;max-width:none!important}
+  .nav{left:0!important;right:0!important;width:100%!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand">ACADEMIA<small>AGENDA DE ESTUDIO</small></div><div class="date-chip" id="todayChip"></div></header>
 <section id="home" class="page active">
@@ -78,5 +89,5 @@ $('eventForm').onsubmit=e=>{e.preventDefault();db.events.push({id:uid(),name:$('
 $('logForm').onsubmit=e=>{e.preventDefault();db.logs.unshift({id:uid(),subject:$('logSubject').value,text:$('logText').value.trim(),date:new Date().toISOString()});e.target.reset();save()};window.deleteLog=id=>{db.logs=db.logs.filter(x=>x.id!==id);save()};
 $('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({version:1,data:db},null,2)],{type:'application/json'}));a.href=u;a.download='academia-copia-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(u)};
 $('import').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.data.tasks)||!Array.isArray(x.data.events)||!Array.isArray(x.data.logs))throw 0;if(confirm('La copia sustituirá los datos actuales. ¿Continuar?')){db=x.data;save();alert('Copia restaurada')}}catch(err){alert('El archivo no parece una copia válida de ACADEMIA')}e.target.value=''};
-drawCalendar();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=4',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+drawCalendar();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script></body></html>
