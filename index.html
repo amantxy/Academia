@@ -55,6 +55,35 @@ body{min-height:100dvh;width:100%;overflow-x:hidden}
   .agenda,.panel,.page{width:100%!important;max-width:none!important}
   .nav{left:0!important;right:0!important;width:100%!important}
 }
+
+/* Tipografía ampliada para lectura cómoda en móvil */
+@media (pointer:coarse){
+ body{font-size:17px!important;line-height:1.5!important}
+ .app{padding-left:14px!important;padding-right:14px!important}
+ .brand{font-size:23px!important}
+ .brand small{font-size:11px!important}
+ .date-chip{font-size:12px!important;padding:9px 13px!important}
+ .eyebrow{font-size:12px!important}
+ h1{font-size:34px!important;line-height:1.12!important}
+ h2{font-size:25px!important}
+ .sub{font-size:14px!important}
+ .summary{gap:10px!important}
+ .metric{padding:15px!important;border-radius:18px!important}
+ .metric b{font-size:30px!important}
+ .metric span{font-size:13px!important}
+ .section-head .sub{font-size:12px!important}
+ .agenda{padding:14px 12px!important}
+ .dayline{gap:8px!important;padding-bottom:17px!important}
+ .day{min-width:43px!important;padding:9px 5px!important;font-size:12px!important}
+ .slot{grid-template-columns:66px minmax(0,1fr)!important;gap:8px!important;padding:9px 0!important}
+ .slot time{font-size:11px!important}
+ .slot-card{padding:12px!important;border-radius:13px!important}
+ .slot-card b{font-size:15px!important}
+ .slot-card small{font-size:12px!important}
+ .panel{padding:16px!important}
+ .nav button{font-size:11px!important;padding:9px 4px!important}
+ .nav span{font-size:19px!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand">ACADEMIA<small>AGENDA DE ESTUDIO</small></div><div class="date-chip" id="todayChip"></div></header>
 <section id="home" class="page active">
@@ -89,5 +118,5 @@ $('eventForm').onsubmit=e=>{e.preventDefault();db.events.push({id:uid(),name:$('
 $('logForm').onsubmit=e=>{e.preventDefault();db.logs.unshift({id:uid(),subject:$('logSubject').value,text:$('logText').value.trim(),date:new Date().toISOString()});e.target.reset();save()};window.deleteLog=id=>{db.logs=db.logs.filter(x=>x.id!==id);save()};
 $('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({version:1,data:db},null,2)],{type:'application/json'}));a.href=u;a.download='academia-copia-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(u)};
 $('import').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.data.tasks)||!Array.isArray(x.data.events)||!Array.isArray(x.data.logs))throw 0;if(confirm('La copia sustituirá los datos actuales. ¿Continuar?')){db=x.data;save();alert('Copia restaurada')}}catch(err){alert('El archivo no parece una copia válida de ACADEMIA')}e.target.value=''};
-drawCalendar();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+drawCalendar();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=6',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script></body></html>
